@@ -215,6 +215,8 @@ function showMessage() {
         message.textContent = "Please describe your video first.";
         return;
     }
+    button.textContent = "Preparing...";
+    button.disabled = true;
 
     message.textContent =
         "Your video settings are ready! " +
