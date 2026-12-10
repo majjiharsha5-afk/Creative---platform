@@ -262,6 +262,12 @@ function showMessage() {
         button.disabled = false;
     }, 2000);
 }
+function saveRecentPrompt(prompt) {
+    let recent = JSON.parse(localStorage.getItem("trueformRecentPrompts") || "[]");
+    recent = [prompt, ...recent.filter(item => item !== prompt)].slice(0, 5);
+    localStorage.setItem("trueformRecentPrompts", JSON.stringify(recent));
+    displayRecentPrompts();
+}
 </script>
     
 
