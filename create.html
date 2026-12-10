@@ -86,20 +86,28 @@ textarea {
 
 button {
     width: 100%;
-    padding: 17px;
+    padding: 18px;
     border: none;
-    border-radius: 8px;
-    background: white;
-    color: black;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #a78bfa, #d8b4fe);
+    color: #08080b;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 25px rgba(167,139,250,0.2);
 }
 
 button:hover {
-    background: #c5a9ff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(167,139,250,0.35);
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
 .note {
     color: #888;
     font-size: 13px;
