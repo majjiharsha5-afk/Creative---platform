@@ -202,6 +202,7 @@ button:hover {
 </main>
 
 <script>
+
 function showMessage() {
     const prompt = document.getElementById("prompt").value.trim();
     const style = document.getElementById("style").value;
@@ -215,6 +216,7 @@ function showMessage() {
         message.textContent = "Please describe your video first.";
         return;
     }
+
     button.textContent = "Preparing...";
     button.disabled = true;
 
@@ -225,11 +227,13 @@ function showMessage() {
         " | Ratio: " + ratio +
         " | Quality: " + quality +
         ". AI generation will be connected soon.";
-}
+
     setTimeout(function() {
-    button.textContent = "Create Video";
-    button.disabled = false;
-}, 2000);
+        button.textContent = "Create Video";
+        button.disabled = false;
+    }, 2000);
+    }
+        
 
 </script>
 
