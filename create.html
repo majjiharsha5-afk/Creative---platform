@@ -206,6 +206,9 @@ button:hover {
 function showMessage() {
     const prompt = document.getElementById("prompt").value.trim();
     const style = document.getElementById("style").value;
+    const duration = document.getElementById("duration").value;
+    const ratio = document.getElementById("ratio").value;
+    const quality = document.getElementById("quality").value;
     const message = document.getElementById("message");
 
     if (!prompt) {
@@ -214,8 +217,14 @@ function showMessage() {
     }
 
     message.textContent =
-        "Your " + style + " video idea is ready. AI generation will be connected soon!";
+        "Your video settings are ready! " +
+        "Style: " + style +
+        " | Duration: " + duration + " seconds" +
+        " | Ratio: " + ratio +
+        " | Quality: " + quality +
+        ". AI generation will be connected soon.";
 }
+
 </script>
 
 </body>
