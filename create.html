@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUEFORM — AI Video Creator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #08080b;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px 7%;
+    border-bottom: 1px solid #25252c;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+main {
+    max-width: 850px;
+    margin: 70px auto;
+    padding: 20px;
+}
+
+.tag {
+    color: #b99aff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 58px);
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #999;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.panel {
+    background: #121218;
+    border: 1px solid #30303a;
+    border-radius: 14px;
+    padding: 28px;
+}
+
+label {
+    display: block;
+    margin-bottom: 14px;
+    font-weight: bold;
+}
+
+textarea, select {
+    width: 100%;
+    background: #09090d;
+    border: 1px solid #353540;
+    color: white;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c5a9ff;
+}
+
+.note {
+    color: #888;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+#message {
+    color: #c5a9ff;
+    margin-top: 20px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    color: #aaa;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TRUEFORM</div>
+</header>
+
+<main>
+    <p class="tag">TRUEFORM CREATIVE STUDIO</p>
+
+    <h1>Turn ideas into videos.</h1>
+
+    <p class="subtitle">
+        Describe your imagination.
+        We'll help you bring it to life.
+    </p>
+
+    <div class="panel">
+
+        <label for="prompt">Describe your video</label>
+
+        <textarea id="prompt"
+        placeholder="Example: A cinematic shot of a futuristic city at sunset..."></textarea>
+
+        <label for="style">Choose video style</label>
+
+        <select id="style">
+            <option value="Cinematic">Cinematic</option>
+            <option value="Realistic">Realistic</option>
+            <option value="Animation">Animation</option>
+            <option value="Anime">Anime</option>
+            <option value="Documentary">Documentary</option>
+        </select>
+
+        <button onclick="showMessage()">
+            Create Video
+        </button>
+
+        <p id="message"></p>
+
+        <p class="note">
+            AI video generation will be connected in a future update.
+        </p>
+
+    </div>
+
+    <a class="back" href="index.html">← Back to homepage</a>
+</main>
+
+<script>
+function showMessage() {
+    const prompt = document.getElementById("prompt").value.trim();
+    const style = document.getElementById("style").value;
+    const message = document.getElementById("message");
+
+    if (!prompt) {
+        message.textContent = "Please describe your video first.";
+        return;
+    }
+
+    message.textContent =
+        "Your " + style + " video idea is ready. AI generation will be connected soon!";
+}
+</script>
+
+</body>
+</html>
