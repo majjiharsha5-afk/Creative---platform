@@ -226,8 +226,10 @@ function showMessage() {
         " | Quality: " + quality +
         ". AI generation will be connected soon.";
 }
+    setTimeout(function() {
     button.textContent = "Create Video";
-button.disabled = false;
+    button.disabled = false;
+}, 2000);
 
 </script>
 
