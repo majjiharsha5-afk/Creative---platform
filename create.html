@@ -201,8 +201,8 @@ button:hover {
     <a class="back" href="index.html">← Back to homepage</a>
 </main>
 
-<script>
 
+<script>
 function showMessage() {
     const prompt = document.getElementById("prompt").value.trim();
     const style = document.getElementById("style").value;
@@ -228,14 +228,13 @@ function showMessage() {
         " | Quality: " + quality +
         ". AI generation will be connected soon.";
 
-    setTimeout(function() {
+    setTimeout(() => {
         button.textContent = "Create Video";
         button.disabled = false;
     }, 2000);
-    }
-        
-
+}
 </script>
+    
 
 </body>
 </html>
