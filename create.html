@@ -244,6 +244,7 @@ function showMessage() {
         message.textContent = "Please describe your video first.";
         return;
     }
+    saveRecentPrompt(prompt);
 
     button.textContent = "Preparing...";
     button.disabled = true;
