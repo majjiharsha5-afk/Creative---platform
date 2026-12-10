@@ -267,7 +267,27 @@ function saveRecentPrompt(prompt) {
     recent = [prompt, ...recent.filter(item => item !== prompt)].slice(0, 5);
     localStorage.setItem("trueformRecentPrompts", JSON.stringify(recent));
     displayRecentPrompts();
-}
+    function displayRecentPrompts() {
+    const recentList = document.getElementById("recentList");
+    const recent = JSON.parse(localStorage.getItem("trueformRecentPrompts") || "[]");
+
+    recentList.innerHTML = "";
+
+    if (recent.length === 0) {
+        recentList.textContent = "Your recent video prompts will appear here.";
+        return;
+    }
+
+    recent.forEach(prompt => {
+        const item = document.createElement("p");
+        item.textContent = prompt;
+        item.style.color = "#b8a5e8";
+        item.style.padding = "10px 0";
+        item.style.borderBottom = "1px solid #353540";
+        recentList.appendChild(item);
+    });
+    }
+
 </script>
     
 
