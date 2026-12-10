@@ -230,6 +230,7 @@ button:disabled {
 </main>
 
 
+
 <script>
 function showMessage() {
     const prompt = document.getElementById("prompt").value.trim();
@@ -244,6 +245,7 @@ function showMessage() {
         message.textContent = "Please describe your video first.";
         return;
     }
+
     saveRecentPrompt(prompt);
 
     button.textContent = "Preparing...";
@@ -262,14 +264,28 @@ function showMessage() {
         button.disabled = false;
     }, 2000);
 }
+
 function saveRecentPrompt(prompt) {
-    let recent = JSON.parse(localStorage.getItem("trueformRecentPrompts") || "[]");
+    let recent = JSON.parse(
+        localStorage.getItem("trueformRecentPrompts") || "[]"
+    );
+
     recent = [prompt, ...recent.filter(item => item !== prompt)].slice(0, 5);
-    localStorage.setItem("trueformRecentPrompts", JSON.stringify(recent));
+
+    localStorage.setItem(
+        "trueformRecentPrompts",
+        JSON.stringify(recent)
+    );
+
     displayRecentPrompts();
-    function displayRecentPrompts() {
+}
+
+function displayRecentPrompts() {
     const recentList = document.getElementById("recentList");
-    const recent = JSON.parse(localStorage.getItem("trueformRecentPrompts") || "[]");
+
+    const recent = JSON.parse(
+        localStorage.getItem("trueformRecentPrompts") || "[]"
+    );
 
     recentList.innerHTML = "";
 
@@ -286,9 +302,9 @@ function saveRecentPrompt(prompt) {
         item.style.borderBottom = "1px solid #353540";
         recentList.appendChild(item);
     });
-    }
-    displayRecentPrompts();
+}
 
+displayRecentPrompts();
 </script>
     
 
